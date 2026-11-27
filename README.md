@@ -54,6 +54,7 @@ Full metrics: [`outputs/metrics.json`](outputs/metrics.json)
 
 ![Sample predictions](outputs/sample_predictions.png)
 ![MLP confusion matrix](outputs/confusion_matrix_mlp.png)
+![Model comparison](outputs/model_comparison.png)
 
 ## How to Run
 ```bash
@@ -69,6 +70,12 @@ Results are printed in the terminal and saved to `outputs/` (plots + `metrics.js
 - The run ends with an `=== Summary ===` table listing all three models' test accuracies side by side, followed by `Plots and metrics saved in: .../outputs`.
 - `outputs/metrics.json` holds only the model names and their test accuracies — the per-class report is terminal-only and is not saved to JSON.
 - The sample-predictions plot shows the first 20 test digits with the MLP's predictions (`Pred: X (true: Y)`, green = correct, red = wrong); the confusion matrix is for the MLP only, with rows = actual digit and columns = predicted digit.
+
+## How to read the plots
+
+- The model-comparison chart has one horizontal bar per model on a 0–1 test-accuracy scale. All three bars sit between 0.96 and 0.98, so the visual gaps are tiny — read the values, not the bar lengths: SVM 0.9750, Logistic Regression 0.9722, MLP 0.9694. The chart compares test accuracy only; it says nothing about which digits each model gets wrong.
+- The confusion matrix shows annotated counts on a purple scale — the diagonal cells are the correct predictions and anything off the diagonal is a confusion. Digit 8 has the weakest row: the MLP report gives it recall 0.8571, so roughly 1 in 7 true 8s lands off the diagonal.
+- The sample-predictions grid is 4 rows × 5 columns of the first 20 test digits in test-set order, MLP only, with `Pred: X (true: Y)` titles in green (correct) or red (wrong). At 96.94% MLP accuracy, about 19 of the 20 titles should be green.
 
 ## Project Structure
 ```
